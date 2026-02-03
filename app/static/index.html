@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store Tutorial</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">Store Tutorial</div>
+    <nav>
+      <a href="#categories">Categories</a>
+      <a href="#products">Products</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="status" class="card status">
+      <div>
+        <div class="label">API Base</div>
+        <div id="api-base" class="value"></div>
+      </div>
+      <div>
+        <div class="label">Last action</div>
+        <div id="last-action" class="value"></div>
+      </div>
+    </section>
+
+    <section id="categories" class="card">
+      <div class="card-header">
+        <h2>Categories</h2>
+        <button id="refresh-categories" class="ghost">↻ Refresh</button>
+      </div>
+      <form id="category-form" class="form">
+        <input name="name" placeholder="Name" required />
+        <input name="description" placeholder="Description" />
+        <button type="submit">Add category</button>
+      </form>
+      <ul id="category-list" class="list"></ul>
+    </section>
+
+    <section id="products" class="card">
+      <div class="card-header">
+        <h2>Products</h2>
+        <button id="refresh-products" class="ghost">↻ Refresh</button>
+      </div>
+      <form id="product-form" class="form">
+        <input name="name" placeholder="Name" required />
+        <input name="description" placeholder="Description" />
+        <input name="price" type="number" step="0.01" min="0" placeholder="Price" required />
+        <input name="stock" type="number" min="0" placeholder="Stock" value="0" required />
+        <input name="sku" placeholder="SKU" />
+        <select name="category_id" id="product-category">
+          <option value="">(optional) Category</option>
+        </select>
+        <button type="submit">Add product</button>
+      </form>
+      <ul id="product-list" class="list"></ul>
+    </section>
+  </main>
+
+  <template id="category-item-template">
+    <li class="list-item">
+      <div class="primary"></div>
+      <div class="secondary"></div>
+    </li>
+  </template>
+
+  <template id="product-item-template">
+    <li class="list-item">
+      <div class="primary"></div>
+      <div class="secondary"></div>
+      <div class="actions">
+        <input type="number" min="0" class="stock-input" />
+        <button class="ghost small">Update stock</button>
+      </div>
+    </li>
+  </template>
+
+  <script type="module" src="/static/main.js"></script>
+</body>
+</html>
